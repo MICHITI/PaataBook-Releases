@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PaataBook — डिजिटल चिट-फंड प्रबंधक</title>
+  <link rel="icon" type="image/png" href="paatabook-logo.png" />
+  <style>
+    :root {
+      --green: #027a57;
+      --green-dark: #025e43;
+      --green-soft: #e6f4ef;
+      --gold: #c68600;
+      --gold-soft: #fff6df;
+      --bg: #f5f8f6;
+      --surface: #ffffff;
+      --border: #dce5e0;
+      --text: #12241e;
+      --muted: #566b62;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--green-dark); }
+    .hero {
+      padding: 40px 0 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .cta-row { justify-content: center; }
+      .badges { justify-content: center; }
+    }
+    .logo-card {
+      width: 112px; height: 112px; background: #fff; border: 1px solid var(--border);
+      border-radius: 24px; padding: 12px; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .logo-card img { width: 100%; height: 100%; object-fit: contain; }
+    .hero h2 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
+    .hero p { color: var(--muted); margin: 0 0 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--green-soft); color: var(--green-dark);
+    }
+    .badge.gold { background: var(--gold-soft); color: #8a5600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700; padding: 13px 22px;
+      border-radius: 10px; background: var(--green); color: #fff;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn.disabled {
+      background: #e5ece8; color: var(--muted); cursor: not-allowed;
+    }
+    .phone-shot {
+      width: 100%; max-width: 280px; border-radius: 24px; border: 6px solid #1b2f28;
+      box-shadow: 0 12px 28px rgba(2, 94, 67, 0.14); margin: 0 auto; display: block;
+    }
+    section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin: 16px 0;
+    }
+    section h3 { margin-top: 0; font-size: 18px; color: var(--green-dark); }
+    code {
+      display: block; word-break: break-all; background: var(--bg); padding: 10px 12px;
+      border-radius: 8px; border: 1px solid var(--border); font-size: 13px;
+    }
+    ul { margin: 8px 0; padding-left: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    footer { padding: 24px 0 36px; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <img src="paatabook-logo.png" alt="PaataBook logo" />
+      <h1>PaataBook</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="logo-card">
+          <img src="paatabook-logo.png" alt="PaataBook" />
+        </div>
+        <h2>डिजिटल चिट-फंड बही — सरल और ऑफ़लाइन-रेडी</h2>
+        <p>
+          समूह, मासिक किस्त, नीलामी, भुगतान इतिहास और देय तिथियों का प्रबंधन — हिंदी (देवनागरी) डिफ़ॉल्ट और अंग्रेज़ी विकल्प के साथ।
+        </p>
+        <div class="badges">
+          <span class="badge">v1.0.0 · 2026-12-30</span>
+          <span class="badge gold">Local-first (SQLite) · Test APK</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://github.com/MICHITI/PaataBook-Releases/releases/download/v1.0.0/PaataBook-1.0.0.apk">
+            DOWNLOAD FOR ANDROID (APK)
+          </a>
+        </div>
+        <p style="font-size:12.5px; margin-top:10px;">
+          Windows डेस्कटॉप इंस्टॉलर (`PaataBook-Setup.exe`) अभी प्रकाशित नहीं हुआ है — बिल्ड पूरा व सत्यापित होने पर यहाँ जोड़ा जाएगा।
+        </p>
+      </div>
+      <div>
+        <img class="phone-shot" src="hindi_home_phone.png" alt="PaataBook Hindi Dashboard screenshot" />
+      </div>
+    </div>
+
+    <section>
+      <h3>SHA-256 सत्यापन व पैकेज विवरण (Android)</h3>
+      <ul>
+        <li><strong>File:</strong> PaataBook-1.0.0.apk (56.0 MB / 58,748,942 bytes)</li>
+        <li><strong>Version:</strong> 1.0.0 (Android <code>versionCode</code>: 1)</li>
+        <li><strong>Signing note:</strong> Test APK (debug-signed). Official release keystore signing is pending.</li>
+        <li><strong>Release page:</strong> <a href="https://github.com/MICHITI/PaataBook-Releases/releases/tag/v1.0.0">GitHub Release v1.0.0</a></li>
+      </ul>
+      <code>9DDB0F7FF2A08193FCA657E8661467C3496F5E6984C910A8890D2D42B37F205B</code>
+    </section>
+
+    <div class="grid-2">
+      <section>
+        <h3>कैसे इंस्टॉल करें (Android)</h3>
+        <ol>
+          <li>ऊपर दिए गए <strong>DOWNLOAD FOR ANDROID</strong> बटन से APK डाउनलोड करें।</li>
+          <li>फ़ोन में डाउनलोड फ़ाइल खोलें और अनुमति मांगने पर "Unknown apps" की अनुमति दें।</li>
+          <li>इंस्टॉल होने के बाद PaataBook खोलें, अपना नाम और भूमिका चुनें।</li>
+          <li>जाँचने के लिए <em>सेटिंग्स</em> से वैकल्पिक <strong>Sample data</strong> लोड कर सकते हैं।</li>
+        </ol>
+      </section>
+      <section>
+        <h3>सिस्टम आवश्यकताएँ</h3>
+        <ul>
+          <li>Android 7.0 (API 24) या नया (arm64 / x86_64 supported).</li>
+          <li>लगभग 120 MB खाली स्टोरेज।</li>
+          <li>ऑफ़लाइन चलता है — इस संस्करण में क्लाउड सिंक/लॉगिन या असली भुगतान नहीं है।</li>
+        </ul>
+      </section>
+    </div>
+
+    <section>
+      <h3>Changelog — v1.0.0 (2026-12-30)</h3>
+      <ul>
+        <li>Flutter आधारित नया मूल PaataBook ऐप (Android + Windows कोडबेस)।</li>
+        <li>हिंदी (देवनागरी) डिफ़ॉल्ट UI, शामिल Noto Sans Devanagari फ़ॉन्ट, और अंग्रेज़ी टॉगल।</li>
+        <li>लोकल SQLite डेटाबेस (UUID, foreign keys, tombstones) — भविष्य के क्लाउड सिंक हेतु तैयार।</li>
+        <li>सारे मुख्य स्क्रीन: डैशबोर्ड, समूह, सदस्य, कर्मचारी, मासिक किस्त (idempotent save), नीलामी (immutable snapshot), इतिहास, देय तिथियाँ और सेटिंग्स।</li>
+        <li>वैकल्पिक Sample data लोड/हटाएँ विकल्प (असली डेटा सुरक्षित रहता है)।</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      PaataBook v1.0.0 · Local-first digital chit-fund manager · No real payments or bank/UPI integration.
+    </div>
+  </footer>
+</body>
+</html>
